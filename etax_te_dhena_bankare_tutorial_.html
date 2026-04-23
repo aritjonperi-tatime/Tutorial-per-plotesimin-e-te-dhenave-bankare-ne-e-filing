@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Si të Regjistroni Llogarinë Bankare në e-Filing | DPT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange:        #E87722;
+    --orange-dark:   #C4601A;
+    --orange-light:  #FFF3E8;
+    --etax-orange:   #CC6600;
+    --etax-red:      #CC0000;
+    --header-bg:     #c8d3e2;
+    --nav-bg:        #636B4A;
+    --nav-hover:     #757e58;
+    --nav-active-bg: #ffffff;
+    --nav-text:      #ffffff;
+    --page-bg:       #b8cce0;
+    --content-bg:    #ffffff;
+    --blue:          #1A3A6B;
+    --blue-mid:      #2B5BA8;
+    --blue-light:    #E8EEF8;
+    --blue-pale:     #f0f5ff;
+    --green:         #22A66B;
+    --green-light:   #E8F8F1;
+    --red-alert:     #E83A22;
+    --gray:          #6B7280;
+    --gray-light:    #F3F4F6;
+    --white:         #FFFFFF;
+    --shadow-sm:     0 1px 4px rgba(0,0,0,0.12);
+    --shadow-md:     0 4px 16px rgba(0,0,0,0.14);
+    --shadow-lg:     0 8px 32px rgba(0,0,0,0.16);
+    --radius:        12px;
+    --radius-sm:     8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', Arial, sans-serif;
+    background: var(--page-bg);
+    min-height: 100vh;
+    color: #222;
+  }
+
+  /* ══════════════════════════════════════
+     HEADER — matches real e-Filing exactly
+  ══════════════════════════════════════ */
+  .ef-header {
+    background: var(--header-bg);
+    border-bottom: 1px solid #a8b8cc;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  /* DPT logo: SVG T-shape + name */
+  .ef-logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .ef-logo-svg {
+    width: 56px;
+    height: 52px;
+  }
+  .ef-logo-name {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #1a1a1a;
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    max-width: 130px;
+  }
+
+  /* E-Tax Shqipëri — center */
+  .ef-brand {
+    flex: 1;
+    text-align: center;
+  }
+  .ef-brand-text {
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1;
+    font-family: Arial, sans-serif;
+  }
+  .ef-brand-text .etax { color: var(--etax-orange); }
+  .ef-brand-text .shqiperi { color: var(--etax-red); }
+
+  /* Right: tutorial badge */
+  .ef-header-right {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .ef-tutorial-badge {
+    background: var(--orange);
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .ef-header-note {
+    font-size: 10px;
+    color: #555;
+    font-weight: 600;
+  }
+
+  /* ══════════════════════════════════════
+     NAVIGATION TABS — dark olive like real
+  ══════════════════════════════════════ */
+  .ef-nav {
+    background: var(--nav-bg);
+    display: flex;
+    padding: 0 20px;
+    border-bottom: 2px solid #4a5235;
+  }
+  .ef-nav-tab {
+    background: transparent;
+    color: var(--nav-text);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 18px;
+    cursor: default;
+    border: none;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    transition: background 0.15s;
+    white-space: nowrap;
+    margin-top: 2px;
+    border-radius: 4px 4px 0 0;
+  }
+  .ef-nav-tab:first-child { border-left: 1px solid rgba(255,255,255,0.12); }
+  .ef-nav-tab:hover { background: var(--nav-hover); }
+  .ef-nav-tab.ef-nav-active {
+    background: var(--nav-active-bg);
+    color: #333;
+    font-weight: 700;
+  }
+
+  /* ══════════════════════════════════════
+     MAIN WRAPPER
+  ══════════════════════════════════════ */
+  .ef-main {
+    min-height: calc(100vh - 100px);
+    background: var(--page-bg);
+    padding: 0 0 60px 0;
+  }
+
+  /* Tutorial header ribbon */
+  .tutorial-ribbon {
+    background: linear-gradient(90deg, #1a3a6b 0%, #2b5ba8 100%);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tutorial-ribbon h2 {
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tutorial-ribbon p {
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .tutorial-step-counter {
+    background: var(--orange);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  /* ══════════════════════════════════════
+     CONTENT CONTAINER
+  ══════════════════════════════════════ */
+  .ef-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px 0;
+  }
+
+  /* ══════════════════════════════════════
+     PROGRESS BAR
+  ══════════════════════════════════════ */
+  .progress-card {
+    background: var(--white);
+    border: 1px solid #d4dce8;
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .progress-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .progress-label::before {
+    content: '';
+    width: 10px; height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .progress-pct {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--orange);
+  }
+  .progress-track {
+    background: #e8edf4;
+    border-radius: 99px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--orange), #f5a352);
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* Step dots */
+  .step-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .step-dot {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 2px solid #ccd5e0;
+    background: white;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 800;
+    color: #9aa5b4;
+    transition: all 0.25s;
+  }
+  .step-dot:hover { border-color: var(--orange); color: var(--orange); }
+  .step-dot.done {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+  .step-dot.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 4px rgba(232,119,34,0.22);
+  }
+
+  /* ══════════════════════════════════════
+     STEP PANEL
+  ══════════════════════════════════════ */
+  .step-panel {
+    display: none;
+    background: var(--white);
+    border: 1px solid #d4dce8;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    animation: fadeUp 0.35s ease;
+  }
+  .step-panel.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Step header bar */
+  .step-hdr {
+    background: var(--orange);
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .step-hdr-num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    border: 2px solid rgba(255,255,255,0.6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    font-weight: 900;
+    color: white;
+    flex-shrink: 0;
+  }
+  .step-hdr-info .step-hdr-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.80);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .step-hdr-info h3 {
+    font-size: 18px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.3;
+  }
+  .step-hdr-info p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.82);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* Step body */
+  .step-body {
+    padding: 24px 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .step-body { grid-template-columns: 1fr; gap: 18px; }
+    .step-hdr { padding: 12px 16px; }
+    .step-hdr-info h3 { font-size: 15px; }
+  }
+
+  /* ══════════════════════════════════════
+     INSTRUCTION ITEMS
+  ══════════════════════════════════════ */
+  .instr-list { display: flex; flex-direction: column; gap: 10px; }
+  .instr-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: #f8f9fc;
+    border-left: 3px solid #c8d3e2;
+    transition: all 0.18s;
+  }
+  .instr-item:hover {
+    background: #f0f5ff;
+    border-left-color: var(--blue-mid);
+    transform: translateX(3px);
+  }
+  .instr-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .instr-text { font-size: 13px; font-weight: 600; color: #333; line-height: 1.5; }
+  .instr-text strong { color: var(--orange-dark); font-weight: 800; }
+
+  /* ══════════════════════════════════════
+     CHECKLIST
+  ══════════════════════════════════════ */
+  .checklist-wrap {
+    margin-top: 16px;
+    background: #f8f9fc;
+    border: 1px solid #e0e8f0;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .checklist-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .checklist-items { display: flex; flex-direction: column; gap: 7px; }
+  .cl-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: white;
+    border: 1.5px solid #e0e8f0;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+  }
+  .cl-item:hover { border-color: var(--orange); background: #fff8f2; }
+  .cl-item.checked { background: #f0fff8; border-color: var(--green); }
+  .cl-item.checked .cl-label { text-decoration: line-through; color: var(--green); }
+  .cl-box {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    border: 2px solid #c8d3e2;
+    background: white;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    font-size: 12px;
+    font-weight: 900;
+    color: transparent;
+  }
+  .cl-item.checked .cl-box {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+  .cl-label { font-size: 12px; font-weight: 700; color: #444; }
+
+  /* ══════════════════════════════════════
+     INFO BOXES
+  ══════════════════════════════════════ */
+  .info-box {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .info-box.warning { background: #FFF9E6; border-left: 3px solid #F59E0B; color: #7a4800; }
+  .info-box.success { background: var(--green-light); border-left: 3px solid var(--green); color: #065F46; }
+  .info-box.tip { background: var(--blue-pale); border-left: 3px solid var(--blue-mid); color: var(--blue); }
+  .info-icon { font-size: 16px; flex-shrink: 0; }
+
+  /* ══════════════════════════════════════
+     TOOLTIPS
+  ══════════════════════════════════════ */
+  .tip-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .tip-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #e8edf4;
+    border: 1px solid #c8d3e2;
+    border-radius: 5px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.18s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .tip-btn:hover { background: var(--blue); color: white; border-color: var(--blue); }
+  .tip-btn:hover .tip-popup { display: block; }
+  .tip-popup {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a2a44;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 13px;
+    border-radius: 8px;
+    width: 230px;
+    line-height: 1.55;
+    box-shadow: var(--shadow-md);
+    z-index: 500;
+    pointer-events: none;
+    font-family: 'Nunito', sans-serif;
+  }
+  .tip-popup::after {
+    content: '';
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #1a2a44;
+  }
+  .tip-section-lbl {
+    font-size: 10px;
+    font-weight: 800;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-top: 14px;
+    margin-bottom: 4px;
+  }
+
+  /* ══════════════════════════════════════
+     BROWSER MOCKUP
+  ══════════════════════════════════════ */
+  .mockup-wrap { position: relative; }
+  .mockup-label {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #888;
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .mockup-label::before {
+    content: '';
+    width: 12px; height: 2px;
+    background: var(--orange);
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .browser-chrome {
+    background: #e8ecf0;
+    border: 1px solid #c8d0da;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .browser-bar {
+    background: #dde3ea;
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-bottom: 1px solid #c8d0da;
+  }
+  .b-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .b-dot.r { background: #FC5F5A; }
+  .b-dot.y { background: #FCBB40; }
+  .b-dot.g { background: #34CA49; }
+  .b-url {
+    flex: 1;
+    background: white;
+    border-radius: 4px;
+    border: 1px solid #c8d0da;
+    padding: 3px 9px;
+    font-size: 10px;
+    color: #666;
+    font-family: monospace;
+    margin-left: 6px;
+  }
+
+  /* Simulated DPT header inside mockup */
+  .sim-dpt-hdr {
+    background: var(--header-bg);
+    border-bottom: 1px solid #a8b8cc;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sim-dpt-logo-text {
+    font-size: 7px;
+    font-weight: 800;
+    color: #111;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .sim-etax {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 900;
+    font-family: Arial, sans-serif;
+  }
+  .sim-etax .o { color: #CC6600; }
+  .sim-etax .r { color: #CC0000; }
+
+  /* Simulated nav */
+  .sim-nav {
+    background: var(--nav-bg);
+    display: flex;
+    padding: 0 6px;
+    gap: 1px;
+  }
+  .sim-tab {
+    color: white;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 3px 3px 0 0;
+    margin-top: 2px;
+    white-space: nowrap;
+  }
+  .sim-tab.active-sim-tab {
+    background: white;
+    color: #333;
+    font-weight: 700;
+  }
+  .sim-tab.hl-sim-tab {
+    background: rgba(255,255,255,0.18);
+    animation: hlTab 2s infinite;
+  }
+  @keyframes hlTab {
+    0%, 100% { background: rgba(255,255,255,0.12); }
+    50%       { background: rgba(255,255,255,0.28); }
+  }
+
+  /* Simulated content */
+  .sim-body { background: white; padding: 8px 10px; }
+
+  /* Login sim */
+  .sim-login {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .sim-welcome { font-size: 9px; color: #444; }
+  .sim-welcome h4 { font-weight: 800; color: #222; font-size: 10px; margin-bottom: 3px; }
+  .sim-form-box {
+    background: white;
+    border: 2px solid var(--orange);
+    border-radius: 5px;
+    padding: 8px;
+  }
+  .sim-field { margin-bottom: 6px; }
+  .sim-field label { font-size: 8px; font-weight: 700; color: #555; display: block; margin-bottom: 2px; }
+  .sim-input {
+    width: 100%; padding: 4px 6px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 9px;
+    background: #fafafa;
+  }
+  .sim-input.hl { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(232,119,34,0.18); animation: pulseIn 2s infinite; }
+  @keyframes pulseIn {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(232,119,34,0.15); }
+    50%       { box-shadow: 0 0 0 4px rgba(232,119,34,0.30); }
+  }
+  .sim-check {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 8px; color: #444; margin-bottom: 6px;
+  }
+  .sim-btn {
+    background: var(--orange);
+    color: white; font-size: 9px; font-weight: 800;
+    padding: 5px 10px; border-radius: 3px; border: none;
+    cursor: pointer; width: 100%;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* Sidebar sim */
+  .sim-profile-layout { display: grid; grid-template-columns: 90px 1fr; min-height: 140px; }
+  .sim-sidebar {
+    background: #f2f2f2;
+    padding: 6px;
+    border-right: 1px solid #ddd;
+    font-size: 8px;
+    color: #333;
+  }
+  .sim-sidebar-item {
+    padding: 5px 7px;
+    border-radius: 3px;
+    margin-bottom: 2px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .sim-sidebar-item.active-s { background: var(--orange); color: white; font-weight: 700; }
+  .sim-sidebar-item.hl-s {
+    background: rgba(232,119,34,0.15);
+    color: var(--orange-dark);
+    border: 1px dashed var(--orange);
+    font-weight: 700;
+    animation: pulseSide 2s infinite;
+  }
+  @keyframes pulseSide {
+    0%, 100% { background: rgba(232,119,34,0.10); }
+    50%       { background: rgba(232,119,34,0.22); }
+  }
+  .sim-profile-content { padding: 8px; }
+  .sim-profile-content h5 { font-size: 10px; font-weight: 800; color: var(--orange); margin-bottom: 6px; border-bottom: 1px solid #eee; padding-bottom: 4px; }
+  .sim-row { display: grid; grid-template-columns: 1fr 1fr; font-size: 8px; padding: 2px 0; border-bottom: 1px solid #f5f5f5; }
+  .sim-row span:first-child { color: #666; }
+  .sim-row span:last-child { font-weight: 700; color: #222; }
+
+  /* Dropdown sim */
+  .sim-dd-wrap { position: relative; display: inline-block; }
+  .sim-dd-menu {
+    position: absolute; top: 100%; left: 0;
+    background: white; border: 1px solid #ddd;
+    border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    z-index: 10; min-width: 140px;
+  }
+  .sim-dd-item { padding: 5px 9px; font-size: 9px; font-weight: 600; color: #333; }
+  .sim-dd-item.hl-dd {
+    background: rgba(232,119,34,0.12);
+    color: var(--orange-dark);
+    font-weight: 800;
+    border-left: 2px solid var(--orange);
+    animation: pulseDD 2s infinite;
+  }
+  @keyframes pulseDD {
+    0%, 100% { background: rgba(232,119,34,0.08); }
+    50%       { background: rgba(232,119,34,0.18); }
+  }
+
+  /* Bank add button */
+  .sim-bank-add {
+    background: white;
+    border: 1.5px solid var(--orange);
+    color: var(--orange-dark);
+    font-size: 9px; font-weight: 800;
+    padding: 5px 10px; border-radius: 3px; cursor: pointer;
+    animation: pulseBankBtn 2s infinite;
+    font-family: 'Nunito', sans-serif;
+  }
+  @keyframes pulseBankBtn {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(232,119,34,0.18); }
+    50%       { box-shadow: 0 0 0 4px rgba(232,119,34,0.35); }
+  }
+
+  /* Bank form sim */
+  .sim-bank-form { background: white; border-radius: 5px; border: 1px solid #ddd; padding: 9px; }
+  .sim-bank-form h5 { font-size: 10px; font-weight: 800; color: var(--orange); margin-bottom: 7px; border-bottom: 1px solid #eee; padding-bottom: 4px; }
+  .sim-bf { margin-bottom: 5px; }
+  .sim-bf label { display: block; font-size: 8px; font-weight: 700; color: #555; margin-bottom: 1px; }
+  .sim-bf .req { color: #cc0000; }
+  .sim-bfinput {
+    width: 100%; padding: 4px 6px;
+    border: 1px solid #ddd; border-radius: 3px;
+    font-size: 9px; background: #fafafa;
+  }
+  .sim-bfinput.ok { border-color: var(--green); background: #f0fff8; }
+  .sim-bfgrid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sim-save {
+    background: #1a3a6b;
+    color: white; font-size: 9px; font-weight: 800;
+    padding: 5px 14px; border-radius: 3px; border: none;
+    cursor: pointer; float: right; margin-top: 6px;
+    animation: savePulse 2s infinite;
+    font-family: 'Nunito', sans-serif;
+  }
+  @keyframes savePulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(26,58,107,0.25); }
+    50%       { box-shadow: 0 0 0 5px rgba(26,58,107,0.45); }
+  }
+
+  /* Arrow hint */
+  .arrow-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(34,166,107,0.12);
+    border: 1px solid var(--green);
+    border-radius: 14px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #156a45;
+    margin-top: 6px;
+  }
+
+  /* ══════════════════════════════════════
+     FIELD LIST (step 6)
+  ══════════════════════════════════════ */
+  .field-list { display: flex; flex-direction: column; gap: 8px; }
+  .field-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 9px 12px;
+    background: white;
+    border: 1px solid #e4e9f0;
+    border-radius: var(--radius-sm);
+    transition: all 0.18s;
+  }
+  .field-item:hover { border-color: var(--orange); box-shadow: var(--shadow-sm); }
+  .req-badge {
+    font-size: 8px; font-weight: 800; text-transform: uppercase;
+    padding: 2px 6px; border-radius: 3px; flex-shrink: 0; margin-top: 2px;
+    white-space: nowrap;
+  }
+  .req-yes { background: rgba(232,119,34,0.14); color: var(--orange-dark); }
+  .req-no  { background: #f0f2f5; color: #888; }
+  .field-name { font-size: 12px; font-weight: 700; color: var(--blue); }
+  .field-desc { font-size: 11px; color: var(--gray); font-weight: 600; margin-top: 1px; line-height: 1.4; }
+  .iban-fmt {
+    background: #fff3e8; border: 1px solid var(--orange);
+    border-radius: 4px; padding: 4px 10px;
+    font-family: monospace; font-size: 11px;
+    color: var(--orange-dark); font-weight: 700;
+    letter-spacing: 0.8px; margin-top: 5px;
+    display: inline-block;
+  }
+
+  /* ══════════════════════════════════════
+     NAV BUTTONS
+  ══════════════════════════════════════ */
+  .nav-buttons {
+    padding: 14px 22px;
+    background: #f5f7fa;
+    border-top: 1px solid #e0e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+  }
+  .btn-back {
+    background: white;
+    color: var(--blue);
+    border: 2px solid #c8d3e2;
+  }
+  .btn-back:hover:not(:disabled) { background: var(--blue); color: white; border-color: var(--blue); }
+  .btn-next {
+    background: var(--orange);
+    color: white;
+    box-shadow: 0 3px 12px rgba(232,119,34,0.35);
+  }
+  .btn-next:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .btn-finish {
+    background: var(--green);
+    color: white;
+    box-shadow: 0 3px 12px rgba(34,166,107,0.35);
+  }
+  .btn-finish:hover { background: #179a5e; transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none !important; }
+  .nav-info { font-size: 12px; font-weight: 700; color: #888; }
+
+  /* ══════════════════════════════════════
+     COMPLETION SCREEN
+  ══════════════════════════════════════ */
+  .completion {
+    display: none;
+    text-align: center;
+    padding: 50px 32px;
+    background: white;
+    border: 1px solid #d4dce8;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    animation: fadeUp 0.45s ease;
+  }
+  .completion.show { display: block; }
+  .completion-icon {
+    width: 88px; height: 88px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 42px;
+    margin: 0 auto 20px;
+    box-shadow: 0 6px 24px rgba(34,166,107,0.35);
+    animation: bounceIn 0.55s cubic-bezier(.4,0,.2,1);
+  }
+  @keyframes bounceIn {
+    0%   { transform: scale(0); }
+    60%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  .completion h3 { font-size: 24px; font-weight: 900; color: var(--blue); margin-bottom: 10px; }
+  .completion p { font-size: 14px; color: var(--gray); font-weight: 600; max-width: 460px; margin: 0 auto 28px; line-height: 1.6; }
+  .tip-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 700px;
+    margin: 0 auto 28px;
+  }
+  @media (max-width: 600px) { .tip-cards { grid-template-columns: 1fr; } }
+  .tip-card {
+    background: var(--blue-pale);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-align: left;
+  }
+  .tip-card .tc-icon { font-size: 22px; margin-bottom: 6px; }
+  .tip-card h5 { font-size: 12px; font-weight: 800; color: var(--blue); margin-bottom: 4px; }
+  .tip-card p { font-size: 11px; color: var(--gray); font-weight: 600; line-height: 1.4; }
+  .restart-btn {
+    background: var(--blue);
+    color: white; border: none;
+    padding: 12px 32px; border-radius: 6px;
+    font-size: 14px; font-weight: 800;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    transition: all 0.2s;
+  }
+  .restart-btn:hover { background: var(--blue-mid); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+  /* ══════════════════════════════════════
+     FOOTER — matches real e-Filing
+  ══════════════════════════════════════ */
+  .ef-footer {
+    background: linear-gradient(180deg, #a8c0d8 0%, #88aac8 100%);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+  }
+  .ef-footer-left { font-size: 10px; color: #2a4060; font-weight: 600; }
+  .ef-footer-right { font-size: 10px; color: #2a4060; font-weight: 600; }
+
+  /* ══ PULSE CLICK INDICATOR (nga Tutorial_Bankare) ══ */
+  .click-spot {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    position: relative;
+  }
+  .pulse-ring {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--orange);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .pulse-ring::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--orange);
+    animation: pulse-anim 1.6s ease-out infinite;
+  }
+  .pulse-ring::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 2px solid var(--orange);
+    animation: pulse-anim 1.6s ease-out infinite 0.4s;
+  }
+  @keyframes pulse-anim {
+    0%   { opacity: 0.8; transform: scale(0.8); }
+    100% { opacity: 0;   transform: scale(1.8); }
+  }
+  .pulse-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: 0.3px;
+  }
+  /* Highlight box pulsing border */
+  .hl-box {
+    border: 2px solid var(--orange) !important;
+    animation: hl-pulse 2s ease-in-out infinite;
+    border-radius: 4px;
+  }
+  @keyframes hl-pulse {
+    0%,100% { box-shadow: 0 0 0 0   rgba(232,119,34,0); }
+    50%      { box-shadow: 0 0 0 5px rgba(232,119,34,0.28); }
+  }
+  /* Highlight sidebar item */
+  .hl-sidebar {
+    animation: hl-pulse 2s ease-in-out infinite;
+    border-left: 2px solid var(--orange) !important;
+  }
+  /* Pulse button (Ruaj) */
+  .pulse-save-btn {
+    animation: btn-pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes btn-pulse {
+    0%,100% { box-shadow: 0 0 0 0   rgba(232,119,34,0.5); }
+    50%      { box-shadow: 0 0 0 7px rgba(232,119,34,0); }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ═════════════════════════════════════════
+     HEADER — official e-Filing style
+═════════════════════════════════════════ -->
+<div class="ef-header">
+
+  <!-- DPT LOGO SVG + Name -->
+  <div class="ef-logo-wrap">
+    <img src="data:image/jpeg;base64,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AOhC0P8A8Fdn/wDG69QooA8v/wCFM/B//oQtD/8ABXZ//G6P+FM/B/8A6ELQ/wDwV2f/AMbr1CigD//Q/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0f38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9L9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//T/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9X9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//W/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1/38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9D9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//R/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0v38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9P9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//U/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1f38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9b9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//X/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiuG8W+O/BngXTP7S8aa7a6Da/wDPS7uEi/8ARtAHc0V+cXj/AP4Kc/sxeDriW00fULvxPdR/9A63/d/9/JfLr5l1z/gsPotv5n9g/DueT+491dqn/oMdAH7b0V+EP/D4vxB/0Te1/wDAuX/43R/w+L8Qf9E3tf8AwLl/+N0Afu9RX4Q/8Pi/EH/RN7X/AMC5f/jdH/D4vxB/0Te1/wDAuX/43QB+71FfhD/w+L8Qf9E3tf8AwLl/+N0f8Pi/EH/RN7X/AMC5f/jdAH7vUV+EP/D4vxB/0Te1/wDAuX/43R/w+L8Qf9E3tf8AwLl/+N0Afu9RX4Q/8Pi/EH/RN7X/AMC5f/jdH/D4vxB/0Te1/wDAuX/43QB+71FfhD/w+L8Qf9E3tf8AwLl/+N0f8Pi/EH/RN7X/AMC5f/jdAH7vUV+EP/D4vxB/0Te1/wDAuX/43Wpa/wDBY4kf6X8NMf8AXPUf/tdAH7lUV+Lmnf8ABYrwjL/yEvh3fW3+5eRv/wC069A0r/grl8Crn/kJeH9Ysv8AgET/APtSgD9Y6K/PjQ/+Cln7Lut/uf8AhIZNOl/6eraVE/76r2fQP2tvgJ4pEf8AYPjjSrjzP4JLuKJ//HqAPqCivNrTx/Y6l++02SC9i/vwPvq4/jHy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vQBmP0qpPVt+lVJ6AKElZk1aclZk1AGdJWfPWhJWfPQBQes24rSes24oAovWe9aD1nvQBnSVQer8lUHoAz3rOkrRes6SgCnJWY9aclZj0AZ0lZ89aElZ89AFB6oP0q+9UH6UAUZKz560JKz56DQzX6Vmz1pP0rNnoAqPWY/StN6zH6UAUZKzHrTkrMegCm9Z0laL1nSUAUHqSo3qSgAooooAKKKKAPrv9g74cj4mftReC9N8v/QdJnfWLr/c0/54v/ImyOv6uB0r8NP+CQfw98y98efFS8j/ANWltpVs/wDv/v5//adfuWOlBlMWiiiggKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9X9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAr5I/bQ+JQ+FP7NXjzxFBcfZr24sXsbX/AK+NQ/0f5P8AaXzPMr63r8Yf+Cv/AMQxZeC/A/wxspP3us3z6pdJ/wBO9ku2P/vqST/xygD8FaKKKzMwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvoH4J/H7xD8JdT+x/PqPh65f99av/AAf7af8ATWvn6igD95vDPi7w9420W38SeG7xL2xuf40/g/2HrWevxj+EPxi8QfCXWvtlnJ9p0y5/4+rX+B0/+O1+uPhLxj4f8deH7fxJ4buPtNjc/wDfaP8A3HrQ0Nh+lVJ6tv0qpPQaFCSsyatOSsyagDOkrPnrQkrPnoAoPWbcVpPWbcUAUXrPetB6z3oAzpKoPV+SqD0AZ71nSVovWdJQBTkrMetOSsx6AM6Ss+etCSs+egCg9UH6VfeqD9KAKMlZ89aElZ89BoZr9KzZ60n6Vmz0AVHrMfpWm9Zj9KAKMlZj1pyVmPQBTes6StF6zpKAKD1JUb1JQAUUUUAFFFdL4E8JXvjvxp4f8E6b/wAf2vX1vYp/28S7KAP6bP8Agnt8OB8PP2XPCYnj8u917frE/wD29/6r/wAgbK+465vQtCsvDWiWGg6Qnl22lWsVrCn+xbrsSukoOcKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//1v38ooooAKKKKACiiigAooooAKKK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ACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/0/38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACsPUtOsdWsrjTtSt47i1uE2PDMnmo6f9c63KKAPxM/a4/4JlWOpi88e/s6x/Yr7555tD/gf/r0/wCef/XOvw81nRtT8P6ncaDr1nPp19ZPsmhnTY6P/txV/btXwH+1r+xB4G/aQ0a417SI4dF8d26fuNQT7sv+xcf3v96gD+XOiu5+Ivw68W/CrxbqHgrx3pb6Vq+nPsdH/j/20/56xS1w1ZmYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB+uf/AASf+On/AAi/xA1j4G6xcf6D4rT7VpnmfwX9vF+9T/tpH/6BX9CtfxSeBPGmtfDzxpofjzR/+P7Qb62vof8Aft5d/wD5Fr+xr4ceONM+JHgvw/480eT/AEHXrK3vk/7eIt+z/gNaGh6DRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/9T9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiqk80EQ82WgBeduAKiR9gwR1rwDx9+058Gfh0skXiHxFBJdD/l1t8zTfktfGXi3/AIKR6Rb74vBXhief+5NeSCNP++VFeTjOIsJh/wCLM/QuGPCPiDOPfwGDm492uWP3ysj9UPNA61G8/oa/DHXv+Cgnxw1LeNKXT9Nik/uxh3X/AIEwFeaXf7Y37QtzyfEzR/7kES/+06+fr8fYGPwan6/gfoh8UVoXqyhT9Zf5RZ/QqHHd6k86Lp2r+deP9rv9oSP/AJmqX/vzF/8AG66zS/25v2h9JH7zWYLv/rtbJ/7KKzj4g4N/YkehifoecS0oXhVpz/7el/8AIn9ARPGc0A5HBr8aPDf/AAUe8bWzR/8ACS+G7a+/vvbOYW/lJX1f4B/b2+DPijZD4gnm8O3En/P0uU/76QV7WE4pwVbSEz8u4g8A+LMthz18G5R7w9//ANJ1/A+6yQOtOJBHFchoHi/w94ptEu9B1KHULeT/AJaQyq4rrSPQZr6LY/IatCpCXLUVvXQmoooqSQooooAKKKKAPjf9q79krwX+094LezvPL03xNpyf8SzVtnzwv/df+9G1fy8fEn4c+LfhV401TwH41099O1fSn2Oj/wAf/PJ0/wCesUtf2n18Eftq/siaN+0h4F+2aRGll440VJn0y67XH/TrL/sSfw/886AP5bqK1dc0PU/DetXmg69Zvp19p07wTQz/ACOjxfwVlVmZhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFf0L/APBJ/wCLf/CWfCvW/hZqcnmXPgu68+2/689Q3y/+Oyb/APvuv56K+4/+Cd/xX/4Vf+034cF5ceVpniffo91/c/0j/Uf+TGygD+qWiiitDQKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//V/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAKpPfOKTIXPYVyXi7xfoPgTw/ceJPEl2lnptmm95pK/F/8AaK/bX8TfEqebw58OhNovhv7jzH5bu6/3jj92v+zXkZznuHwcL1vuP0jw58Kc24lxPscDC0PtTfwx/wCCffXxv/bR+HPwp+0aPpr/ANveII/k+zWz4VH/ANtiK/KT4rftU/F/4szNDfau+maaP+XOzARf+BSgb2r5xdzKM1H7V+QZxxdi8Vovdif6QeHX0dMgyGMJ1Ie1rK3vT7/3F0Hu+/8A26joor4tH9I8thcD1oGO9eseANX+GuJND+ImkTSW1w+9NSs323Np/wAB6Mv/AEzr2HWf2TvEV0thrPgXVLbWvC2s8WV/wm2boscv/PNm+5/10r3MPk1WtDno+8flGbeJmDy7E/Vcx/c/yTn8E/SXfy3PkWnYIrQ1bStR0PUp9F1aBre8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v6h+9T/yHsSv5hfhl4KvfiH8SPC/gOz/AOY9qNpY/wDgRLtlr+zLR9Ks9E0uz0fTY/LttOhSCFP9iJdq1oaG7RRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH//S/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooqhPcQ20D3cz+XEib3egD+cL/grB8Qv+Eo/aHs/BMMnmW3hDSkTy/8Ap5u/38v/AJD8uvzDr1T45+P5/ij8YvGHxCm/5jWqXM6f9e3m+VB/5D8uvK6zMwooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP0W/4JhfDn/hMf2m7PxJNH/o3g+yuNRf/r5l/cQf+jK/pyr8ff8AgkT8Of7I+Ffiz4nXn/Hz4i1H7FC//Ttp6/8AxyR6/YKtDQKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//0/38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK8x+KnhvXvF3w48T+FvDV4mnanrOnXNpDdP9xHuItm6vTqKAP5+f+HPnxN/6HzTv/AeWm/8Oe/iP/0PGnf+A8tf0EUUAfz7/wDDnv4j/wDQ8ad/4Dy0f8Oe/iP/ANDxp3/gPLX9BFFAH8+//Dnv4j/9Dxp3/gPLR/w57+I//Q8ad/4Dy1/QRRQB/Pv/AMOe/iP/ANDxp3/gPLR/w57+I/8A0PGnf+A8tf0EUUAfz7/8Oe/iP/0PGnf+A8tH/Dnv4j/9Dxp3/gPLX9BFFAH8+/8Aw57+I/8A0PGnf+A8tH/Dnv4j/wDQ8ad/4Dy1/QRRQB/Pv/w57+I//Q8ad/4Dy0f8Oe/iP/0PGnf+A8tf0EUUAfz7/wDDnv4j/wDQ8ad/4Dy0f8Oe/iP/ANDxp3/gPLX9BFFAH8+//Dnv4j/9Dxp3/gPLR/w57+I//Q8ad/4Dy1/QRRQB4D+zx8JIPgX8F/C/wwM8d7c6TB+/mT5UmuXl82V/+/jV79RRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB//1P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9X9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//W/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1/38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9D9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//R/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0v38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9P9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//U/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/1f38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9b9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//X/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9H9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//S/fyiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==" class="ef-logo-svg" alt="Logo DPT" style="width:56px;height:52px;object-fit:contain;">
+
+    <div class="ef-logo-name">
+      Drejtoria e<br>Përgjithshme<br>e Tatimeve
+    </div>
+  </div>
+
+  <!-- CENTER: E-Tax Shqipëri -->
+  <div class="ef-brand">
+    <div class="ef-brand-text">
+      <span class="etax">E-Tax</span>&nbsp;<span class="shqiperi">Shqipëri</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: badge -->
+  <div class="ef-header-right">
+    <div class="ef-tutorial-badge">📚 Udhëzues</div>
+    <div class="ef-header-note">Regjistrim llogarie bankare</div>
+  </div>
+
+</div>
+
+<!-- ═════════════════════════════════════════
+     NAVIGATION TABS — dark olive
+═════════════════════════════════════════ -->
+<div class="ef-nav">
+  <div class="ef-nav-tab">Deklarata</div>
+  <div class="ef-nav-tab">Kontabilitet</div>
+  <div class="ef-nav-tab ef-nav-active">eFiling Im</div>
+  <div class="ef-nav-tab">Menaxhimi i Aksesit</div>
+  <div class="ef-nav-tab">Rreth eFiling</div>
+</div>
+
+<!-- ═════════════════════════════════════════
+     TUTORIAL RIBBON
+═════════════════════════════════════════ -->
+<div class="tutorial-ribbon">
+  <div>
+    <h2>🏦 Si të Regjistroni Llogarinë Bankare</h2>
+    <p>Ndiqni hap pas hapi — 6 hapa të thjeshtë për të kompletuar regjistrimin</p>
+  </div>
+  <div class="tutorial-step-counter" id="ribbonCounter">Hapi 1 / 6</div>
+</div>
+
+<!-- ═════════════════════════════════════════
+     MAIN CONTENT
+═════════════════════════════════════════ -->
+<div class="ef-main">
+<div class="ef-container">
+
+  <!-- PROGRESS -->
+  <div class="progress-card">
+    <div class="progress-header">
+      <span class="progress-label" id="progressLabel">Hapi 1 — Hyrja në Sistem</span>
+      <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="step-dots" id="stepDots"></div>
+  </div>
+
+  <!-- ───── HAPI 1 ───── -->
+  <div class="step-panel active" id="step-1">
+    <div class="step-hdr">
+      <div class="step-hdr-num">1</div>
+      <div class="step-hdr-info">
+        <div class="step-hdr-label">Hapi 1 nga 6</div>
+        <h3>Hyrja në Sistemin e-Filing</h3>
+        <p>Identifikohuni me kredencialet tuaja të tatimpaguesit</p>
+      </div>
+    </div>
+    <div class="step-body">
+      <div>
+        <div class="instr-list">
+          <div class="instr-item"><div class="instr-icon">🌐</div><div class="instr-text">Hapni shfletuesin dhe shkoni te faqja zyrtare <strong>e-Filing e DPT-së</strong></div></div>
+          <div class="instr-item"><div class="instr-icon">👤</div><div class="instr-text">Shkruani <strong>Emrin e Përdoruesit (Username)</strong> në fushën e parë</div></div>
+          <div class="instr-item"><div class="instr-icon">🔑</div><div class="instr-text">Shkruani <strong>Fjalëkalimin (Password)</strong> në fushën e dytë</div></div>
+          <div class="instr-item"><div class="instr-icon">✅</div><div class="instr-text">Shënoni kutinë: <strong>"E lexova dhe bie dakord me termat dhe kushtet"</strong></div></div>
+          <div class="instr-item"><div class="instr-icon">🖱️</div><div class="instr-text">Klikoni butonin <strong>"Hyr në sistem"</strong></div></div>
+        </div>
+        <div class="info-box warning"><div class="info-icon">⚠️</div><div>Nëse nuk jeni regjistruar, klikoni <strong>"Regjistrohuni këtu"</strong> dhe ndiqni procedurën e regjistrimit fillimisht.</div></div>
+        <div class="tip-section-lbl">💡 Informacion shtesë</div>
+        <div class="tip-grid">
+          <button class="tip-btn">❓ C'është Username?<div class="tip-popup">Username-i është zakonisht numri juaj i NIPT ose adresa e emailit me të cilën u regjistruat. E gjeni në emailin konfirmues nga DPT.</div></button>
+          <button class="tip-btn">🔒 Harrova fjalëkalimin<div class="tip-popup">Klikoni "Harrova fjalëkalimin" nën formularin e hyrjes. Ju dërgohet email me udhëzimet për rivendosje.</div></button>
+          <button class="tip-btn">📱 E-Albania Login<div class="tip-popup">Alternativë: Mund të hyni nëpërmjet E-Albania duke klikuar butonin "E-Albania Login" në krye të formularit.</div></button>
+          <button class="tip-btn">🖥️ Shfletues i mbështetur<div class="tip-popup">Sistemi funksionon me: Google Chrome (v30+), Mozilla Firefox (v25+), Internet Explorer (v10+). Rekomandohet Chrome.</div></button>
+        </div>
+        <div class="checklist-wrap">
+          <div class="checklist-title">📋 Kontrollo para se të vazhdosh</div>
+          <div class="checklist-items">
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Shkrova Emrin e Përdoruesit</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Shkrova Fjalëkalimin</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Shënova kutinë e termave dhe kushteve</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-wrap">
+        <div class="mockup-label">Pamja e Ekranit</div>
+        <div class="browser-chrome">
+          <div class="browser-bar">
+            <div class="b-dot r"></div><div class="b-dot y"></div><div class="b-dot g"></div>
+            <div class="b-url">efiling.tatime.gov.al</div>
+          </div>
+          <div>
+            <div class="sim-dpt-hdr">
+              <div class="sim-dpt-logo-text">DREJTORIA E<br>PËRGJITHSHME<br>E TATIMEVE</div>
+              <div class="sim-etax"><span class="o">E-Tax</span> <span class="r">Shqipëri</span></div>
+            </div>
+            <div class="sim-nav">
+              <div class="sim-tab">Deklarata</div>
+              <div class="sim-tab">Kontabilitet</div>
+              <div class="sim-tab">eFiling Im</div>
+              <div class="sim-tab">Menaxhimi i Aksesit</div>
+              <div class="sim-tab">Rreth eFiling</div>
+            </div>
+            <div class="sim-body">
+              <div class="sim-login">
+                <div class="sim-welcome">
+                  <h4>Mirëseardhët</h4>
+                  <p style="font-size:9px; color:#555; line-height:1.4;">Nëse tashmë jeni të regjistruar mund të hyni në sistem. Në të kundërt duhet të regjistroheni.</p>
+                </div>
+                <div class="sim-form-box">
+                  <div class="sim-field"><label>Emri i Përdoruesit</label><input class="sim-input hl" type="text" placeholder="username..."></div>
+                  <div class="sim-field"><label>Fjalëkalimi</label><input class="sim-input hl" type="password" placeholder="••••••••"></div>
+                  <div class="sim-check"><input type="checkbox" id="c1"><label for="c1">E lexova dhe bie dakord me <span style="color:#E87722;">termat</span></label></div>
+                  <button class="sim-btn">Hyr në sistem</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="click-spot">
+          <div class="pulse-ring"></div>
+          <span class="pulse-label">Plotësoni fushat dhe klikoni "Hyr në sistem"</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-back" disabled>← Kthehu</button>
+      <span class="nav-info">Hapi 1 / 6</span>
+      <button class="btn btn-next" onclick="goNext()">Vazhdo →</button>
+    </div>
+  </div>
+
+  <!-- ───── HAPI 2 ───── -->
+  <div class="step-panel" id="step-2">
+    <div class="step-hdr">
+      <div class="step-hdr-num">2</div>
+      <div class="step-hdr-info">
+        <div class="step-hdr-label">Hapi 2 nga 6</div>
+        <h3>Klikoni seksionin "eFiling Im"</h3>
+        <p>Ndodhet në menunë kryesore horizontale</p>
+      </div>
+    </div>
+    <div class="step-body">
+      <div>
+        <div class="instr-list">
+          <div class="instr-item"><div class="instr-icon">👀</div><div class="instr-text">Pas hyrjes, shihni menunë kryesore horizontale me ngjyrë <strong>gri-olive</strong> në krye të faqes</div></div>
+          <div class="instr-item"><div class="instr-icon">🖱️</div><div class="instr-text">Klikoni mbi butonin <strong>"eFiling Im"</strong> — i treti nga e majta</div></div>
+          <div class="instr-item"><div class="instr-icon">📂</div><div class="instr-text">Do shfaqet një menu rënëse me opsione shtesë poshtë tij</div></div>
+        </div>
+        <div class="info-box tip"><div class="info-icon">💡</div><div>Butoni <strong>"eFiling Im"</strong> gjendet midis "Kontabilitet" dhe "Menaxhimi i Aksesit". Kur klikohet, fondi i tij ndryshon duke treguar se është aktiv.</div></div>
+        <div class="tip-section-lbl">💡 Informacion shtesë</div>
+        <div class="tip-grid">
+          <button class="tip-btn">❓ Çfarë ka në eFiling Im?<div class="tip-popup">Seksioni "eFiling Im" përmban: Dokumentat e Mia, Njoftimet e Mia, Çështjet e Mia dhe Profili Im. Gjithçka personale ndodhet këtu.</div></button>
+          <button class="tip-btn">📋 Skedat e tjera<div class="tip-popup">Menuja kryesore: Deklarata (dorëzim), Kontabilitet (llogari), eFiling Im (profili), Menaxhimi Aksesit (leje), Rreth eFiling (udhëzime).</div></button>
+        </div>
+        <div class="checklist-wrap">
+          <div class="checklist-title">📋 Kontrollo para se të vazhdosh</div>
+          <div class="checklist-items">
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Hyra me sukses në sistem</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Gjeta butonin "eFiling Im" në menubar</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Klikova mbi "eFiling Im"</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-wrap">
+        <div class="mockup-label">Pamja e Ekranit</div>
+        <div class="browser-chrome">
+          <div class="browser-bar">
+            <div class="b-dot r"></div><div class="b-dot y"></div><div class="b-dot g"></div>
+            <div class="b-url">efiling.tatime.gov.al</div>
+          </div>
+          <div>
+            <div class="sim-dpt-hdr">
+              <div class="sim-dpt-logo-text">DREJTORIA E PËRGJITHSHME E TATIMEVE</div>
+              <div class="sim-etax"><span class="o">E-Tax</span> <span class="r">Shqipëri</span></div>
+            </div>
+            <div class="sim-nav">
+              <div class="sim-tab">Deklarata</div>
+              <div class="sim-tab">Kontabilitet</div>
+              <div class="sim-tab hl-sim-tab hl-box" style="border-radius:3px 3px 0 0;">eFiling Im ▾</div>
+              <div class="sim-tab">Menaxhimi i Aksesit</div>
+              <div class="sim-tab">Rreth eFiling</div>
+            </div>
+            <div class="sim-body">
+              <div style="color:var(--orange);font-size:13px;font-weight:800;margin-bottom:7px;">Mirëseardhët në e-Filing</div>
+              <div style="font-size:10px;color:#444;line-height:1.5;">
+                <strong>Versionet e kërkuesve:</strong><br>
+                • Internet Explorer nga v.10<br>
+                • Mozilla Firefox nga v.25<br>
+                • Google Chrome nga v.30
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="click-spot">
+          <div class="pulse-ring"></div>
+          <span class="pulse-label">Klikoni "eFiling Im" në menubar</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-back" onclick="goPrev()">← Kthehu</button>
+      <span class="nav-info">Hapi 2 / 6</span>
+      <button class="btn btn-next" onclick="goNext()">Vazhdo →</button>
+    </div>
+  </div>
+
+  <!-- ───── HAPI 3 ───── -->
+  <div class="step-panel" id="step-3">
+    <div class="step-hdr">
+      <div class="step-hdr-num">3</div>
+      <div class="step-hdr-info">
+        <div class="step-hdr-label">Hapi 3 nga 6</div>
+        <h3>Zgjidhni "Profili Im"</h3>
+        <p>Nga menuja rënëse e seksionit eFiling Im</p>
+      </div>
+    </div>
+    <div class="step-body">
+      <div>
+        <div class="instr-list">
+          <div class="instr-item"><div class="instr-icon">📋</div><div class="instr-text">Pas klikimit të "eFiling Im", shfaqet një <strong>menu rënëse</strong> me 4 opsione</div></div>
+          <div class="instr-item"><div class="instr-icon">👆</div><div class="instr-text">Klikoni mbi opsionin <strong>"Profili Im"</strong> — i fundit në listë</div></div>
+          <div class="instr-item"><div class="instr-icon">📄</div><div class="instr-text">Do hapet faqja e profilit tuaj me të gjitha të dhënat</div></div>
+        </div>
+        <div class="info-box tip"><div class="info-icon">💡</div><div>Menuja rënëse ka 4 opsione: <strong>Dokumentat e Mia</strong>, <strong>Njoftimet e Mia</strong>, <strong>Çështjet e Mia</strong> dhe <strong>Profili Im</strong>. Nevojitet opsioni i fundit.</div></div>
+        <div class="checklist-wrap">
+          <div class="checklist-title">📋 Kontrollo para se të vazhdosh</div>
+          <div class="checklist-items">
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">U shfaq menuja rënëse me 4 opsione</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Gjeta opsionin "Profili Im"</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Klikova "Profili Im"</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-wrap">
+        <div class="mockup-label">Pamja e Ekranit</div>
+        <div class="browser-chrome">
+          <div class="browser-bar">
+            <div class="b-dot r"></div><div class="b-dot y"></div><div class="b-dot g"></div>
+            <div class="b-url">efiling.tatime.gov.al</div>
+          </div>
+          <div>
+            <div class="sim-dpt-hdr">
+              <div class="sim-dpt-logo-text">DREJTORIA E PËRGJITHSHME E TATIMEVE</div>
+              <div class="sim-etax"><span class="o">E-Tax</span> <span class="r">Shqipëri</span></div>
+            </div>
+            <div class="sim-nav" style="position:relative;">
+              <div class="sim-tab">Deklarata</div>
+              <div class="sim-tab">Kontabilitet</div>
+              <div class="sim-dd-wrap">
+                <div class="sim-tab active-sim-tab">eFiling Im ▾</div>
+                <div class="sim-dd-menu">
+                  <div class="sim-dd-item">Dokumentat e Mia</div>
+                  <div class="sim-dd-item">Njoftimet e Mia</div>
+                  <div class="sim-dd-item">Çështjet e Mia</div>
+                  <div class="sim-dd-item hl-dd hl-box">Profili Im &nbsp;<div class="pulse-ring" style="width:12px;height:12px;display:inline-block;vertical-align:middle;"></div></div>
+                </div>
+              </div>
+              <div class="sim-tab">Menaxhimi i Aksesit</div>
+            </div>
+            <div class="sim-body" style="min-height:80px;">
+              <div style="color:var(--orange);font-size:11px;font-weight:800;">Mirëseardhët në e-Filing</div>
+            </div>
+          </div>
+        </div>
+        <div class="click-spot">
+          <div class="pulse-ring"></div>
+          <span class="pulse-label">Klikoni "Profili Im" nga lista</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-back" onclick="goPrev()">← Kthehu</button>
+      <span class="nav-info">Hapi 3 / 6</span>
+      <button class="btn btn-next" onclick="goNext()">Vazhdo →</button>
+    </div>
+  </div>
+
+  <!-- ───── HAPI 4 ───── -->
+  <div class="step-panel" id="step-4">
+    <div class="step-hdr">
+      <div class="step-hdr-num">4</div>
+      <div class="step-hdr-info">
+        <div class="step-hdr-label">Hapi 4 nga 6</div>
+        <h3>Klikoni "Detajet e Bankës"</h3>
+        <p>Në menunë anësore të majtë të faqes Profili Im</p>
+      </div>
+    </div>
+    <div class="step-body">
+      <div>
+        <div class="instr-list">
+          <div class="instr-item"><div class="instr-icon">👁️</div><div class="instr-text">Faqja e profilit ka një <strong>menu anësore të majtë</strong> me disa opsione navigimi</div></div>
+          <div class="instr-item"><div class="instr-icon">🏦</div><div class="instr-text">Klikoni mbi <strong>"Detajet e Bankës"</strong> — opsioni i katërt në listë</div></div>
+          <div class="instr-item"><div class="instr-icon">📊</div><div class="instr-text">Hapet seksioni ku mund të shihni ose shtoni llogarinë bankare</div></div>
+        </div>
+        <div class="info-box tip"><div class="info-icon">💡</div><div>Menuja anësore ka: <strong>Detajet e Tatimpaguesit</strong>, <strong>Informacion i Përgjithshëm</strong>, <strong>Adresa</strong>, <strong>Përfaqësia Tatimore</strong>, <strong>Detajet e Bankës</strong>, <strong>Kodi Ekonomik Rev 2</strong>.</div></div>
+        <div class="checklist-wrap">
+          <div class="checklist-title">📋 Kontrollo para se të vazhdosh</div>
+          <div class="checklist-items">
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Hapa faqen e Profilit Im</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Gjeta menuën anësore të majtë</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Klikova "Detajet e Bankës"</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-wrap">
+        <div class="mockup-label">Pamja e Ekranit</div>
+        <div class="browser-chrome">
+          <div class="browser-bar">
+            <div class="b-dot r"></div><div class="b-dot y"></div><div class="b-dot g"></div>
+            <div class="b-url">efiling.tatime.gov.al/profili</div>
+          </div>
+          <div>
+            <div class="sim-dpt-hdr">
+              <div class="sim-dpt-logo-text">DREJTORIA E PËRGJITHSHME E TATIMEVE</div>
+              <div class="sim-etax"><span class="o">E-Tax</span> <span class="r">Shqipëri</span></div>
+            </div>
+            <div class="sim-nav">
+              <div class="sim-tab">Deklarata</div>
+              <div class="sim-tab">Kontabilitet</div>
+              <div class="sim-tab active-sim-tab">eFiling Im</div>
+              <div class="sim-tab">Menaxhimi i Aksesit</div>
+              <div class="sim-tab">Rreth eFiling</div>
+            </div>
+            <div class="sim-profile-layout">
+              <div class="sim-sidebar">
+                <div style="font-size:7px;font-weight:800;color:#666;margin-bottom:5px;text-transform:uppercase;">Tatimpagues</div>
+                <div class="sim-sidebar-item active-s">Detajet e Tatimpaguesit</div>
+                <div class="sim-sidebar-item">Informacion i Përgjithshëm</div>
+                <div class="sim-sidebar-item">Adresa</div>
+                <div class="sim-sidebar-item">Përfaqësia Tatimore</div>
+                <div class="sim-sidebar-item hl-s hl-sidebar">Detajet e Bankës &nbsp;<div class="pulse-ring" style="width:10px;height:10px;display:inline-block;vertical-align:middle;"></div></div>
+                <div class="sim-sidebar-item">Kodi Ekonomik Rev 2</div>
+              </div>
+              <div class="sim-profile-content">
+                <h5>Informacioni i Tatimpaguesit</h5>
+                <div class="sim-row"><span>Numri Unik</span><span>K5R7291X</span></div>
+                <div class="sim-row"><span>Emri</span><span>Emër Mbiemër</span></div>
+                <div class="sim-row"><span>Statusi</span><span>AKTIV, Aktiv</span></div>
+                <div class="sim-row"><span>Rajoni Tatimor</span><span>DRT Tiranë</span></div>
+                <div class="sim-row"><span>Zyra Tatimore</span><span>Agjensia Tatimore Tiranë</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="click-spot">
+          <div class="pulse-ring"></div>
+          <span class="pulse-label">Klikoni "Detajet e Bankës" nga menuja anësore</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-back" onclick="goPrev()">← Kthehu</button>
+      <span class="nav-info">Hapi 4 / 6</span>
+      <button class="btn btn-next" onclick="goNext()">Vazhdo →</button>
+    </div>
+  </div>
+
+  <!-- ───── HAPI 5 ───── -->
+  <div class="step-panel" id="step-5">
+    <div class="step-hdr">
+      <div class="step-hdr-num">5</div>
+      <div class="step-hdr-info">
+        <div class="step-hdr-label">Hapi 5 nga 6</div>
+        <h3>Klikoni "Shto një llogari bankare"</h3>
+        <p>Filloni procesin e shtimit të llogarisë suaj</p>
+      </div>
+    </div>
+    <div class="step-body">
+      <div>
+        <div class="instr-list">
+          <div class="instr-item"><div class="instr-icon">🔍</div><div class="instr-text">Faqja e "Detajeve të Bankës" shfaq tabelën e llogarive bankare (fillimisht boshe)</div></div>
+          <div class="instr-item"><div class="instr-icon">➕</div><div class="instr-text">Klikoni butonin <strong>"Shto një llogari bankare"</strong> — në krye të faqes</div></div>
+          <div class="instr-item"><div class="instr-icon">📝</div><div class="instr-text">Do hapet formulari i plotësimit të të dhënave bankare</div></div>
+        </div>
+        <div class="info-box success"><div class="info-icon">📥</div><div>Mund të klikoni <strong>"Shkarko udhëzimin"</strong> për të marrë udhëzuesin zyrtar të DPT-së në format PDF.</div></div>
+        <div class="info-box warning"><div class="info-icon">⚠️</div><div>Para se të shtoni llogarinë, sigurohuni që keni gati: <strong>numrin IBAN</strong>, <strong>emrin e bankës</strong> dhe <strong>vërtetimin bankar (PDF)</strong>.</div></div>
+        <div class="checklist-wrap">
+          <div class="checklist-title">📋 Kontrollo para se të vazhdosh</div>
+          <div class="checklist-items">
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Kam numrin IBAN të llogarisë sime</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Kam vërtetimin bankar (PDF nga banka)</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Klikova "Shto një llogari bankare"</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="mockup-wrap">
+        <div class="mockup-label">Pamja e Ekranit</div>
+        <div class="browser-chrome">
+          <div class="browser-bar">
+            <div class="b-dot r"></div><div class="b-dot y"></div><div class="b-dot g"></div>
+            <div class="b-url">efiling.tatime.gov.al/banka</div>
+          </div>
+          <div>
+            <div class="sim-dpt-hdr">
+              <div class="sim-dpt-logo-text">DREJTORIA E PËRGJITHSHME E TATIMEVE</div>
+              <div class="sim-etax"><span class="o">E-Tax</span> <span class="r">Shqipëri</span></div>
+            </div>
+            <div class="sim-nav">
+              <div class="sim-tab">Deklarata</div>
+              <div class="sim-tab">Kontabilitet</div>
+              <div class="sim-tab active-sim-tab">eFiling Im</div>
+              <div class="sim-tab">Menaxhimi i Aksesit</div>
+              <div class="sim-tab">Rreth eFiling</div>
+            </div>
+            <div class="sim-body">
+              <div style="font-size:11px;font-weight:800;color:var(--orange);margin-bottom:8px;">Tatimpagues: Emër Mbiemër, K5R7291X</div>
+              <div style="margin-bottom:8px;display:flex;gap:6px;">
+                <button class="sim-bank-add hl-box" style="border-radius:4px;">+ Shto një llogari bankare</button>
+                <button style="background:white;border:1px solid #888;color:#555;font-size:9px;font-weight:700;padding:4px 8px;border-radius:3px;cursor:pointer;font-family:'Nunito',sans-serif;">⬇ Shkarko udhëzimin</button>
+              </div>
+              <table style="width:100%;border-collapse:collapse;font-size:9px;">
+                <tr style="background:#f0f0f0;">
+                  <th style="padding:4px;text-align:left;font-weight:800;color:#333;border:1px solid #ddd;">Emri i bankës</th>
+                  <th style="padding:4px;text-align:left;font-weight:800;color:#333;border:1px solid #ddd;">SWIFT</th>
+                  <th style="padding:4px;text-align:left;font-weight:800;color:#333;border:1px solid #ddd;">IBAN</th>
+                  <th style="padding:4px;text-align:left;font-weight:800;color:#333;border:1px solid #ddd;">Monedha</th>
+                </tr>
+                <tr>
+                  <td colspan="4" style="padding:10px;text-align:center;color:#888;font-style:italic;border:1px solid #ddd;">Nuk ka të dhëna të disponueshme në tabelë</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="click-spot">
+          <div class="pulse-ring"></div>
+          <span class="pulse-label">Klikoni "Shto një llogari bankare"</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-back" onclick="goPrev()">← Kthehu</button>
+      <span class="nav-info">Hapi 5 / 6</span>
+      <button class="btn btn-next" onclick="goNext()">Vazhdo →</button>
+    </div>
+  </div>
+
+  <!-- ───── HAPI 6 ───── -->
+  <div class="step-panel" id="step-6">
+    <div class="step-hdr">
+      <div class="step-hdr-num">6</div>
+      <div class="step-hdr-info">
+        <div class="step-hdr-label">Hapi 6 — Hapi i Fundit</div>
+        <h3>Plotësoni Formularin dhe Klikoni "Ruaj"</h3>
+        <p>Plotësoni të gjitha fushat e detyrueshme dhe konfirmoni</p>
+      </div>
+    </div>
+    <div class="step-body">
+      <div>
+        <div class="field-list">
+          <div class="field-item">
+            <div class="req-badge req-yes">*Detyrë</div>
+            <div>
+              <div class="field-name">🏦 Banka</div>
+              <div class="field-desc">Zgjidhni bankën tuaj nga lista rënëse (BKT, Raiffeisen, OTP, Credins, Intesa...)</div>
+            </div>
+          </div>
+          <div class="field-item">
+            <div class="req-badge req-no">Opsional</div>
+            <div style="flex:1;">
+              <div class="field-name">🔤 SWIFT</div>
+              <div class="field-desc">Plotësohet automatikisht pas zgjedhjes së bankës. Shembull: BKTRALBAXXX</div>
+            </div>
+            <button class="tip-btn" style="margin-left:auto;flex-shrink:0;">❓ C'është?<div class="tip-popup">SWIFT është kodi ndërkombëtar i identifikimit të bankës. E gjeni automatikisht ose në faqen e bankës suaj.</div></button>
+          </div>
+          <div class="field-item">
+            <div class="req-badge req-yes">*Detyrë</div>
+            <div style="flex:1;">
+              <div class="field-name">💳 IBAN</div>
+              <div class="field-desc">Numri ndërkombëtar i llogarisë — 28 karaktere, fillon me AL</div>
+              <div class="iban-fmt">AL91 XXXX XXXX XXXX XXXX XXXX XXXX</div>
+            </div>
+            <button class="tip-btn" style="margin-left:auto;flex-shrink:0;">❓ Ku e gjej?<div class="tip-popup">IBAN-in e gjeni: (1) Në aplikacionin e bankës suaj, (2) Në internet banking, (3) Duke pyetur bankën. Fillon gjithmonë me "AL" për llogaritë shqiptare.</div></button>
+          </div>
+          <div class="field-item">
+            <div class="req-badge req-yes">*Detyrë</div>
+            <div>
+              <div class="field-name">💱 Lloji i Monedhës</div>
+              <div class="field-desc">Zgjidhni: ALL (Lekë), EUR (Euro), USD (Dollar)...</div>
+            </div>
+          </div>
+          <div class="field-item">
+            <div class="req-badge req-no">Opsional</div>
+            <div>
+              <div class="field-name">💰 Limiti</div>
+              <div class="field-desc">Limiti maksimal i transaksioneve nëse dëshironi (p.sh. 500000 ALL)</div>
+            </div>
+          </div>
+          <div class="field-item">
+            <div class="req-badge req-yes">*Detyrë</div>
+            <div>
+              <div class="field-name">📅 E vlefshme nga</div>
+              <div class="field-desc">Data e vlefshmërisë (format: DD.MM.YYYY). Shembull: 15.10.2025</div>
+            </div>
+          </div>
+          <div class="field-item">
+            <div class="req-badge req-yes">*Detyrë</div>
+            <div style="flex:1;">
+              <div class="field-name">📎 Vërtetim hapje llogarie (PDF)</div>
+              <div class="field-desc">Dokumenti zyrtar nga banka juaj që vërteton llogarinë</div>
+            </div>
+            <button class="tip-btn" style="margin-left:auto;flex-shrink:0;">❓ C'dokument?<div class="tip-popup">Dokument zyrtar nga banka ("Vërtetim llogarie" ose "Ekstrakt"). Duhet të jetë PDF, lëshuar jo më herët se 3 muaj. E merrni në degën e bankës ose online banking.</div></button>
+          </div>
+        </div>
+        <div class="info-box success"><div class="info-icon">✅</div><div>Pasi plotësoni të gjitha fushat, klikoni butonin <strong>"Ruaj"</strong> në këndin e poshtëm djathtas. Sistemi do konfirmojë regjistrimin e suksesshëm.</div></div>
+        <div class="checklist-wrap">
+          <div class="checklist-title">📋 Lista e Plotësimit — Shënoni çdo fushë</div>
+          <div class="checklist-items">
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Zgjodha bankën nga lista</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Shkrova numrin IBAN (fillon me AL)</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Zgjodha monedhën (ALL / EUR / USD)</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Vendosa datën e vlefshmërisë</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Ngarkova PDF-in e vërtetimit bankar</span></div>
+            <div class="cl-item" onclick="toggleCL(this)"><div class="cl-box">✓</div><span class="cl-label">Klikova butonin "RUAJ" — fund djathtas</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mockup-wrap">
+        <div class="mockup-label">Formulari i Bankës</div>
+        <div class="browser-chrome">
+          <div class="browser-bar">
+            <div class="b-dot r"></div><div class="b-dot y"></div><div class="b-dot g"></div>
+            <div class="b-url">efiling.tatime.gov.al/banka/shto</div>
+          </div>
+          <div>
+            <div class="sim-dpt-hdr">
+              <div class="sim-dpt-logo-text">DREJTORIA E PËRGJITHSHME E TATIMEVE</div>
+              <div class="sim-etax"><span class="o">E-Tax</span> <span class="r">Shqipëri</span></div>
+            </div>
+            <div class="sim-nav">
+              <div class="sim-tab">Deklarata</div>
+              <div class="sim-tab">Kontabilitet</div>
+              <div class="sim-tab active-sim-tab">eFiling Im</div>
+              <div class="sim-tab">Menaxhimi i Aksesit</div>
+            </div>
+            <div class="sim-body">
+              <div class="sim-bank-form">
+                <h5>Detajet e Bankës</h5>
+                <div class="sim-bf">
+                  <label>Banka <span class="req">*</span></label>
+                  <select class="sim-bfinput ok" style="border-color:var(--green);background:#f0fff8;"><option>Banka Kombëtare Tregtare (BKT)</option></select>
+                </div>
+                <div class="sim-bfgrid2">
+                  <div class="sim-bf">
+                    <label>SWIFT</label>
+                    <input class="sim-bfinput ok" type="text" value="BKTRALBAXXX">
+                  </div>
+                  <div class="sim-bf">
+                    <label>Monedha <span class="req">*</span></label>
+                    <select class="sim-bfinput ok"><option>ALL (Lek)</option></select>
+                  </div>
+                </div>
+                <div class="sim-bf">
+                  <label>IBAN <span class="req">*</span></label>
+                  <input class="sim-bfinput ok" type="text" value="AL91 2121 2121 2121 2121 2121 2121">
+                </div>
+                <div class="sim-bfgrid2">
+                  <div class="sim-bf">
+                    <label>Limiti</label>
+                    <input class="sim-bfinput" type="text" value="500000">
+                  </div>
+                  <div class="sim-bf">
+                    <label>E vlefshme nga <span class="req">*</span></label>
+                    <input class="sim-bfinput ok" type="text" value="15.10.2025">
+                  </div>
+                </div>
+                <div class="sim-bf">
+                  <label>Vërtetim hapje llogarie (pdf) <span class="req">*</span></label>
+                  <div style="display:flex;gap:5px;align-items:center;">
+                    <button style="font-size:8px;padding:3px 7px;background:#eee;border:1px solid #ccc;border-radius:3px;cursor:pointer;font-family:'Nunito',sans-serif;">Zgjidhni skedar</button>
+                    <span style="font-size:9px;color:var(--green);font-weight:700;">✅ Vertetim_BKT.pdf</span>
+                  </div>
+                </div>
+                <div style="overflow:hidden;">
+                  <button class="sim-save pulse-save-btn">Ruaj ✓</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="click-spot">
+          <div class="pulse-ring"></div>
+          <span class="pulse-label">Plotësoni të gjitha fushat dhe klikoni "Ruaj"</span>
+        </div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-back" onclick="goPrev()">← Kthehu</button>
+      <span class="nav-info">Hapi 6 / 6</span>
+      <button class="btn btn-finish" onclick="goFinish()">🎉 Përfundo</button>
+    </div>
+  </div>
+
+  <!-- ───── COMPLETION ───── -->
+  <div class="completion" id="completionScreen">
+    <div class="completion-icon">🎉</div>
+    <h3>Urime! Regjistrimi u Krye me Sukses!</h3>
+    <p>Keni ndjekur të gjitha hapat dhe regjistruat llogarinë tuaj bankare në sistemin e-Filing të DPT-së. Tani mund të vazhdoni me deklaratat tatimore.</p>
+    <div class="tip-cards">
+      <div class="tip-card"><div class="tc-icon">⏱️</div><h5>Kohëzgjatja</h5><p>DPT rishikon llogarinë bankare brenda 1–3 ditëve pune pas dorëzimit.</p></div>
+      <div class="tip-card"><div class="tc-icon">📧</div><h5>Konfirmimi</h5><p>Do merrni email konfirmimi pas miratimit të llogarisë nga DPT.</p></div>
+      <div class="tip-card"><div class="tc-icon">🔄</div><h5>Ndryshim</h5><p>Për ndryshim llogarie, ndiqni të njëjtat hapa dhe shtoni llogarinë e re.</p></div>
+    </div>
+    <button class="restart-btn" onclick="restartGuide()">↩ Rifillo nga fillimi</button>
+  </div>
+
+</div><!-- /ef-container -->
+</div><!-- /ef-main -->
+
+<!-- ═════════════════════════════════════════
+     FOOTER — matches real e-Filing
+═════════════════════════════════════════ -->
+<div class="ef-footer">
+  <div class="ef-footer-left">Ky sistem elektronik mirëmbahet nga operatori ekonomik: ilubINFO</div>
+  <div class="ef-footer-right">e-Filing © by wedoIT-solutions GmbH 2026</div>
+</div>
+
+<script>
+  const TOTAL = 6;
+  let cur = 1;
+
+  const labels = [
+    'Hapi 1 — Hyrja në Sistem',
+    'Hapi 2 — eFiling Im',
+    'Hapi 3 — Profili Im',
+    'Hapi 4 — Detajet e Bankës',
+    'Hapi 5 — Shto Llogari Bankare',
+    'Hapi 6 — Plotëso Formularin & Ruaj'
+  ];
+
+  function buildDots() {
+    const c = document.getElementById('stepDots');
+    c.innerHTML = '';
+    for (let i = 1; i <= TOTAL; i++) {
+      const d = document.createElement('div');
+      d.className = 'step-dot';
+      d.id = 'dot-' + i;
+      d.title = labels[i-1];
+      d.textContent = i;
+      d.onclick = () => goTo(i);
+      c.appendChild(d);
+    }
+    refresh();
+  }
+
+  function refresh() {
+    for (let i = 1; i <= TOTAL; i++) {
+      const d = document.getElementById('dot-' + i);
+      if (!d) continue;
+      d.className = 'step-dot';
+      if (i < cur)      { d.classList.add('done'); d.textContent = '✓'; }
+      else if (i === cur){ d.classList.add('active'); d.textContent = i; }
+      else               { d.textContent = i; }
+    }
+    const pct = Math.round(((cur - 1) / TOTAL) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+    document.getElementById('progressLabel').textContent = labels[cur - 1];
+    document.getElementById('ribbonCounter').textContent = 'Hapi ' + cur + ' / ' + TOTAL;
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    const p = document.getElementById('step-' + n);
+    if (p) p.classList.add('active');
+    document.getElementById('completionScreen').classList.remove('show');
+    refresh();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goNext() { if (cur < TOTAL) { cur++; showStep(cur); } }
+  function goPrev() { if (cur > 1)    { cur--; showStep(cur); } }
+  function goTo(n)  { cur = n; showStep(cur); }
+
+  function goFinish() {
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('completionScreen').classList.add('show');
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressPct').textContent = '100%';
+    document.getElementById('progressLabel').textContent = '✅ Përfunduar me sukses!';
+    document.getElementById('ribbonCounter').textContent = 'Kompletuar ✓';
+    for (let i = 1; i <= TOTAL; i++) {
+      const d = document.getElementById('dot-' + i);
+      if (d) { d.className = 'step-dot done'; d.textContent = '✓'; }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function restartGuide() {
+    cur = 1;
+    document.querySelectorAll('.cl-item').forEach(el => el.classList.remove('checked'));
+    showStep(1);
+  }
+
+  function toggleCL(el) { el.classList.toggle('checked'); }
+
+  buildDots();
+  showStep(1);
+</script>
+</body>
+</html>
